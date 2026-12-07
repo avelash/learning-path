@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Avraham · AI-era learning path</title><meta name="description" content="What I'm learning as a developer in the AI era, what I learned in my own words, and what I built with it."><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet"><style>
+/* VOICE: calm, confident portfolio — evidence first, little to read
+   IDEA: a transit route map; each module is a station, each topic a stop you've passed or not
+   PICTURE: the route line with progress rings, then proof-of-work cards
+   COLOUR and TYPE: deep sea ground, sky = learned, signal pink = now; Hanken Grotesk
+   LAYOUT: name + stats + route, "built while learning" cards, full path as rows of stops, detail sheet on click */
+:root{color-scheme:dark;--bg:#0a2540;--ink:#fff;--sky:#8fd3ff;--pink:#ff5c8a;--mute:#a9bdd3;--panel:rgba(255,255,255,.055);--panel2:rgba(255,255,255,.09);--line:rgba(143,211,255,.22)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{padding:clamp(22px,4vw,56px) max(5vw,16px);max-width:1080px;margin:0 auto}
+h1,h2,h3{margin:0;font-weight:600;text-wrap:balance}
+a{color:var(--sky)}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 32px;align-items:end}
+.who{color:var(--mute);font-size:15px;margin-bottom:6px}
+.hero h1{font-size:clamp(32px,5.4vw,50px);line-height:1.05;font-weight:300}
+.hero p{margin:10px 0 0;color:var(--mute);max-width:56ch}
+.stats{display:flex;gap:26px;text-align:right}
+.stats div b{display:block;font-size:clamp(40px,7vw,64px);line-height:1;font-weight:300;color:var(--sky)}
+.stats div span{font-size:13px;color:var(--mute);white-space:nowrap}
+.fig{position:relative;height:140px;margin-top:20px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.now{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--mute);font-size:15px}
+.now b{color:var(--pink);font-weight:600}
+@media(max-width:640px){.hero{grid-template-columns:1fr}.stats{text-align:left}}
+</style>
+<header class="wrap" id="top"><div class="hero"><div><div class="who" id="who">Avraham · developer</div><h1 id="h1">AI-era learning path</h1><p>Each topic: what I learned, in my own words, and what I built to practise it.</p></div><div class="stats" id="stats"></div></div><div class="fig"><svg id="map" role="img" aria-label="Route of modules with progress"></svg></div><div class="now" id="now"></div></header>
+<style>
+.sec h2{font-size:clamp(22px,3vw,28px);margin-bottom:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.card{background:var(--panel);border:1px solid transparent;border-radius:18px;padding:18px;text-align:left;display:flex;flex-direction:column;gap:10px;width:100%}
+.card:hover{border-color:var(--line)}
+.card h3{font-size:19px}
+.card .proj{color:var(--sky);font-weight:600;font-size:15px}
+.card ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px;width:max-content}
+.pill.done{background:var(--sky);color:#0a2540}.pill.now{border:1px solid var(--pink);color:var(--pink)}.pill.todo{border:1px solid var(--line);color:var(--mute)}
+.links{display:flex;flex-wrap:wrap;gap:6px}
+.lk{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:14px;text-decoration:none;color:var(--ink);min-height:36px}
+.lk i{font-style:normal;color:var(--sky);font-size:12px;font-weight:600}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap}.thumbs img{width:84px;height:60px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.empty{background:var(--panel);border-radius:18px;padding:22px;color:var(--mute)}
+</style>
+<section class="wrap sec" style="padding-top:8px"><h2>Built while learning</h2><div id="proof"></div></section>
+<style>
+.mods{display:grid;gap:12px}
+.mod{background:var(--panel);border-radius:18px;padding:16px 18px;display:grid;grid-template-columns:minmax(180px,300px) minmax(0,1fr);gap:10px 22px;align-items:start}
+.mod h3{font-size:17px}.mod small{color:var(--mute);font-size:13px}
+.mod .bar{height:5px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:8px}.mod .bar i{display:block;height:100%;background:var(--sky)}
+.stops{display:flex;flex-wrap:wrap;gap:8px}
+.stop{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;font-size:14px;min-height:40px;color:var(--mute);text-align:left}
+.stop.done{background:var(--sky);border-color:var(--sky);color:#0a2540;font-weight:600}
+.stop.now{border-color:var(--pink);color:var(--ink)}
+.stop.opt{border-style:dashed}
+.legend{display:flex;flex-wrap:wrap;gap:14px;align-items:center;color:var(--mute);font-size:13px;margin:-4px 0 14px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:1px solid var(--line)}
+.legend .l1::before{background:var(--sky);border-color:var(--sky)}.legend .l2::before{border-color:var(--pink)}
+.tog{margin-left:auto;border:1px solid var(--line);background:none;border-radius:999px;padding:6px 12px;font-size:13px;color:var(--mute);min-height:36px}
+@media(max-width:700px){.mod{grid-template-columns:1fr}}
+</style>
+<section class="wrap sec" style="padding-top:8px"><h2>The full path</h2><div class="legend"><span class="l1">Learned</span><span class="l2">Learning now</span><span>Next</span><button class="tog" id="optTog"></button></div><div class="mods" id="mods"></div></section>
+<style>
+dialog{width:min(720px,100vw);max-height:92vh;margin:auto;padding:0;border:1px solid var(--line);border-radius:22px;background:#0d2c4b;color:var(--ink)}
+dialog::backdrop{background:rgba(3,14,28,.7)}
+@media(max-width:600px){dialog{max-height:100vh;height:100%;border-radius:0;max-width:100vw}}
+.dh{position:sticky;top:0;background:#0d2c4b;padding:18px 20px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;border-bottom:1px solid rgba(255,255,255,.07);z-index:1}
+.dh h2{font-size:clamp(22px,3.4vw,28px)}.x{border:1px solid var(--line);background:none;border-radius:999px;width:44px;height:44px;font-size:20px}
+.db{padding:16px 20px 26px}.db h4{margin:20px 0 8px;font-size:13px;color:var(--mute);font-weight:600}
+.why{color:var(--mute);margin:0}
+.learned{margin:0;padding-left:20px}.learned li{margin:3px 0}
+.chk{list-style:none;margin:0;padding:0}.chk li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px solid rgba(255,255,255,.07)}
+.chk .c{width:20px;height:20px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;font-size:12px;color:#0a2540;margin-top:2px}
+.chk .c.on{background:var(--sky);border-color:var(--sky)}
+.chk small{display:block;color:var(--mute);font-size:14px}.chk .o b{color:var(--mute);font-weight:400}
+.chk input{width:20px;height:20px;margin:3px 0 0;accent-color:#8fd3ff}
+details.more summary{cursor:pointer;color:var(--sky);padding:8px 0;min-height:40px}
+.ed label{display:block;font-size:13px;color:var(--mute);margin:14px 0 5px}
+.ed input,.ed textarea,.ed select{width:100%;font:16px/1.45 "Hanken Grotesk",system-ui,sans-serif;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.ed textarea{min-height:128px;resize:vertical}
+.cnt{font-size:13px;color:var(--mute);text-align:right;margin-top:4px}.cnt.bad{color:var(--pink)}
+.lrow{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1.4fr) 44px;gap:6px;margin-top:6px}
+@media(max-width:600px){.lrow{grid-template-columns:1fr 44px}.lrow input{grid-column:1/-1}.lrow select{grid-column:1}}
+.btn{border:1px solid var(--line);background:none;border-radius:999px;padding:10px 16px;min-height:44px}
+.btn.pri{background:var(--sky);color:#0a2540;border-color:var(--sky);font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;align-items:center}.msg{color:var(--mute);font-size:14px}
+</style>
+<dialog id="dlg"><div class="dh"><div><div id="dpill"></div><h2 id="dtitle"></h2></div><button class="x" id="dclose" aria-label="Close">×</button></div><div class="db" id="dbody"></div></dialog>
+<style>
+.foot{color:var(--mute);font-size:13px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;border-top:1px solid rgba(255,255,255,.08)}
+.foot button{background:none;border:0;color:var(--mute);text-decoration:underline;padding:10px 0}
+</style>
+<footer class="wrap foot" id="foot"></footer>
+<dialog id="tokdlg"><div class="dh"><div><h2>Edit mode</h2></div><button class="x" data-close="tokdlg" aria-label="Close">×</button></div><div class="db ed"><p class="why">Editing saves straight to <code>path.json</code> in the GitHub repo. Paste a fine-grained GitHub token that can write <b>Contents</b> on this one repository only. It stays in this browser and is sent only to GitHub.</p><p class="why"><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a token</a> → Repository access: only <code>learning-path</code> → Permissions: Contents, read and write.</p><label for="tok">Token</label><input id="tok" type="password" autocomplete="off" placeholder="github_pat_…"><div class="acts"><button class="btn pri" id="tokSave">Turn on edit mode</button><button class="btn" id="tokOff">Turn off</button><span class="msg" id="tokMsg"></span></div></div></dialog>
+<script>{
+const loc=location.hostname.endsWith("github.io")?[location.hostname.split(".")[0],location.pathname.split("/")[1]||"learning-path"]:["avelash","learning-path"];
+const OWNER=loc[0],REPO=loc[1],FILE="path.json",API=`https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE}`;
+const KINDS={code:"Code",demo:"Live demo",video:"Video",images:"Images",doc:"Write-up",other:"Link"};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safe=u=>/^https:\/\//i.test(String(u||""))?u:"";
+const isImg=u=>/\.(png|jpe?g|gif|webp)(\?.*)?$/i.test(u||"");
+let D=null,TOPICS=[],tok="",showOpt=false,cur=null,sha=null;
+try{tok=localStorage.getItem("lp-token")||"";showOpt=localStorage.getItem("lp-opt")=="1"}catch(e){}
+const coreItems=t=>t.optional?t.items:t.items.filter(i=>!i.optional);
+const tp=t=>{const c=coreItems(t);return c.length?c.filter(i=>i.done).length/c.length:0};
+const status=t=>tp(t)>=1?"done":(t.learning||t.items.some(i=>i.done))?"now":"todo";
+const SL={done:"Learned",now:"Learning now",todo:"Next"};
+const lines=t=>String(t.learned||"").split("\n").map(s=>s.trim()).filter(Boolean);
+const modP=m=>{let a=0,b=0;for(const t of m.topics){if(t.optional&&!m.bonus)continue;const c=coreItems(t);a+=c.filter(i=>i.done).length;b+=c.length}return b?a/b:0};
+const b64d=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,""))));
+const b64e=s=>btoa(unescape(encodeURIComponent(s)));
+async function load(){
+try{if(tok){const r=await fetch(API+"?ref=main",{headers:{Authorization:"Bearer "+tok,Accept:"application/vnd.github+json"},cache:"no-store"});if(!r.ok)throw 0;const j=await r.json();sha=j.sha;D=JSON.parse(b64d(j.content))}else throw 0}
+catch(e){const r=await fetch(FILE+"?t="+Date.now(),{cache:"no-store"});D=await r.json()}
+TOPICS=D.modules.flatMap(m=>m.topics.map(t=>(Object.defineProperty(t,"m",{value:m,enumerable:false}),t)));render()}
+function links(t,max){const L=(t.links||[]).filter(l=>safe(l.url));const im=L.filter(l=>l.kind=="images"&&isImg(l.url)).slice(0,3);
+return (im.length?`<div class="thumbs">${im.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener"><img src="${esc(l.url)}" alt="${esc(l.label||"Screenshot")}" loading="lazy"></a>`).join("")}</div>`:"")+
+(L.length?`<div class="links">${L.slice(0,max||99).map(l=>`<a class="lk" href="${esc(l.url)}" target="_blank" rel="noopener"><i>${esc(KINDS[l.kind]||"Link")}</i>${esc(l.label||"")}</a>`).join("")}</div>`:"")}
+function render(){
+const core=TOPICS.filter(t=>!t.optional),learned=core.filter(t=>status(t)=="done").length;
+const built=TOPICS.filter(t=>(t.links||[]).some(l=>safe(l.url))).length;
+let ci=0,cd=0;for(const t of core)for(const i of coreItems(t)){ci++;cd+=i.done}
+$("#who").textContent=(D.owner||"Avraham")+" · developer";$("#h1").textContent=D.title||"AI-era learning path";
+$("#stats").innerHTML=`<div><b>${learned}</b><span>of ${core.length} topics learned</span></div><div><b>${built}</b><span>with something built</span></div><div><b>${Math.round(cd/ci*100)}%</b><span>of the core path</span></div>`;
+const now=TOPICS.filter(t=>status(t)=="now");
+$("#now").innerHTML=now.length?`<b>Learning now:</b>${now.map(t=>`<button class="stop now" data-open="${t.id}">${esc(t.title)}</button>`).join("")}`:"";
+const P=TOPICS.filter(t=>status(t)!="todo"&&(t.project||lines(t).length||(t.links||[]).length)).sort((a,b)=>(status(a)=="done"?0:1)-(status(b)=="done"?0:1));
+$("#proof").innerHTML=P.length?`<div class="cards">${P.map(t=>{const s=status(t),L=lines(t);return `<article class="card"><span class="pill ${s}">${SL[s]}</span><h3><button data-open="${t.id}" style="all:unset;cursor:pointer">${esc(t.title)}</button></h3>${t.project?`<div class="proj">${esc(t.project)}</div>`:""}${L.length?`<ul>${L.slice(0,2).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}${links(t,3)}<button class="lk" data-open="${t.id}" style="background:none;width:max-content">Details →</button></article>`}).join("")}</div>`:`<div class="empty">Nothing finished yet. The first project is on its way.</div>`;
+$("#optTog").textContent=showOpt?"Hide optional topics":"Show optional topics";
+$("#mods").innerHTML=D.modules.filter(m=>showOpt||!m.bonus).map(m=>{const p=modP(m),ts=m.topics.filter(t=>showOpt||!t.optional||status(t)!="todo");
+return `<div class="mod" id="${esc(m.id)}"><div><h3>${esc(m.name)}</h3><small>${m.hours} hrs · ${Math.round(p*100)}%</small><div class="bar"><i style="width:${p*100}%"></i></div></div><div class="stops">${ts.map(t=>{const s=status(t);return `<button class="stop ${s} ${t.optional?"opt":""}" data-open="${esc(t.id)}">${s=="done"?"✓ ":""}${esc(t.title)}</button>`}).join("")}</div></div>`}).join("");
+$("#foot").innerHTML=`<span>Updated ${esc(D.updated||"")}</span><a href="https://github.com/${OWNER}/${REPO}" target="_blank" rel="noopener">Source on GitHub</a><span>${esc(D.source||"")}</span><button id="editBtn">${tok?"Edit mode is on":"Edit"}</button>`;
+drawMap();if(cur)openT(cur,true)}
+function drawMap(){const s=$("#map");if(!s||!D)return;const W=s.clientWidth,H=s.clientHeight;if(!W)return;const M=D.modules.filter(m=>!m.bonus),k=M.length,nar=W<520,pad=nar?22:46,step=(W-2*pad)/(k-1),y=H*.38,r=nar?11:15,C=2*Math.PI*r;
+let fr=0;for(let i=0;i<k;i++){const p=modP(M[i]);if(p>=1)fr=i;else{fr=i-1+p;break}}fr=Math.max(0,Math.min(fr,k-1));
+let g=`<line x1="${pad}" y1="${y}" x2="${W-pad}" y2="${y}" stroke="rgba(143,211,255,.2)" stroke-width="4" stroke-linecap="round"/>${fr>0?`<line x1="${pad}" y1="${y}" x2="${pad+fr*step}" y2="${y}" stroke="#8fd3ff" stroke-width="4" stroke-linecap="round"/>`:""}`;
+M.forEach((m,i)=>{const x=pad+i*step,p=modP(m),hot=m.topics.some(t=>status(t)=="now");
+g+=`<g data-go="${esc(m.id)}" style="cursor:pointer"><title>${esc(m.name)}: ${Math.round(p*100)}%</title><circle cx="${x}" cy="${y}" r="${r+12}" fill="transparent"/><circle cx="${x}" cy="${y}" r="${r}" fill="${p>=1?"#8fd3ff":"#0a2540"}" stroke="${hot?"#ff5c8a":"rgba(143,211,255,.35)"}" stroke-width="${hot?3:2}"/>`;
+if(p>0&&p<1)g+=`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#8fd3ff" stroke-width="3" stroke-dasharray="${p*C} ${C}" transform="rotate(-90 ${x} ${y})"/>`;
+g+=`<text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="${nar?11:13}" font-weight="600" fill="${p>=1?"#0a2540":hot?"#ff5c8a":"#a9bdd3"}">${i+1}</text>`;
+if(!nar)g+=`<text x="${x}" y="${y+r+24}" text-anchor="middle" font-size="13" fill="${hot?"#ff5c8a":"#a9bdd3"}">${esc(m.short)}</text>`;g+=`</g>`});
+if(nar)g+=`<text x="${pad}" y="${y+r+30}" font-size="13" fill="#a9bdd3">7 modules · tap one to jump to it</text>`;s.innerHTML=g}
+const ro=new ResizeObserver(drawMap);ro.observe($("#map"));
+function openT(id,keep){const t=TOPICS.find(x=>x.id==id);if(!t)return;cur=id;const s=status(t),L=lines(t);
+$("#dpill").innerHTML=`<span class="pill ${s}">${SL[s]}</span>`;$("#dtitle").textContent=t.title;
+let h=`<p class="why">${esc(t.why)}</p>`;
+if(!tok){h+=L.length?`<h4>What I learned</h4><ul class="learned">${L.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
+if(t.project||(t.links||[]).length)h+=`<h4>${s=="done"?"What I built":"Project"}</h4>${t.project?`<p style="margin:0 0 10px;font-weight:600">${esc(t.project)}</p>`:""}${links(t)}`;
+const c=coreItems(t),o=t.optional?[]:t.items.filter(i=>i.optional);
+h+=`<h4>Checklist · ${c.filter(i=>i.done).length}/${c.length}</h4><ul class="chk">${c.map(i=>`<li><span class="c ${i.done?"on":""}">${i.done?"✓":""}</span><span><b>${esc(i.name)}</b><small>${esc(i.desc)}</small></span></li>`).join("")}</ul>`;
+if(o.length)h+=`<details class="more"><summary>Optional extras (${o.length})</summary><ul class="chk">${o.map(i=>`<li class="o"><span class="c ${i.done?"on":""}">${i.done?"✓":""}</span><span><b>${esc(i.name)}</b><small>${esc(i.desc)}</small></span></li>`).join("")}</ul></details>`}
+else{h+=`<div class="ed"><h4>Checklist</h4><ul class="chk">${t.items.map((i,k)=>`<li class="${i.optional&&!t.optional?"o":""}"><input type="checkbox" id="ck${k}" data-k="${k}" ${i.done?"checked":""}><label for="ck${k}" style="margin:0;color:inherit;font-size:16px"><b>${esc(i.name)}</b>${i.optional&&!t.optional?" (optional)":""}<small>${esc(i.desc)}</small></label></li>`).join("")}</ul>
+<label for="fl">What I learned (4–5 short lines, one idea per line)</label><textarea id="fl" rows="5">${esc(t.learned)}</textarea><div class="cnt" id="flc"></div>
+<label for="fp">Project</label><input id="fp" value="${esc(t.project)}" placeholder="What I built to practise this">
+<label>Links: code, live demo, video, images</label><div id="lrows">${(t.links||[]).map(lrow).join("")}</div><div class="acts" style="margin-top:8px"><button class="btn" id="addL">Add link</button></div>
+<label for="fn">Notes (not shown on the page, but the repo is public)</label><textarea id="fn" style="min-height:70px">${esc(t.notes)}</textarea>
+<div class="acts"><label style="display:flex;gap:8px;align-items:center;margin:0;color:var(--ink);font-size:16px"><input type="checkbox" id="fa" style="width:20px;height:20px" ${t.learning?"checked":""}> Learning this now</label></div>
+<div class="acts"><button class="btn pri" id="saveT">Save to GitHub</button><span class="msg" id="smsg"></span></div></div>`}
+$("#dbody").innerHTML=h;if(tok)cnt();if(!keep||!$("#dlg").open){$("#dlg").showModal()}}
+const lrow=l=>`<div class="lrow"><select aria-label="Kind">${Object.entries(KINDS).map(([k,v])=>`<option value="${k}" ${l.kind==k?"selected":""}>${v}</option>`).join("")}</select><input aria-label="Label" placeholder="Label" value="${esc(l.label)}"><input aria-label="URL" placeholder="https://…" value="${esc(l.url)}"><button class="x" data-rm aria-label="Remove link">×</button></div>`;
+function cnt(){const v=$("#fl").value.split("\n").filter(s=>s.trim()).length,e=$("#flc");e.textContent=`${v}/5 lines`;e.className="cnt"+(v>5?" bad":"")}
+async function saveTopic(){const t=TOPICS.find(x=>x.id==cur),m=$("#smsg");
+const upd={learned:$("#fl").value.split("\n").map(s=>s.trimEnd()).filter(s=>s.trim()).join("\n"),project:$("#fp").value.trim(),notes:$("#fn").value,learning:$("#fa").checked,
+links:[...document.querySelectorAll("#lrows .lrow")].map(r=>{const f=r.querySelectorAll("select,input");return{kind:f[0].value,label:f[1].value.trim(),url:f[2].value.trim()}}).filter(l=>l.url),
+done:[...document.querySelectorAll("#dbody [data-k]")].map(c=>c.checked)};
+if(upd.links.some(l=>!safe(l.url))){m.textContent="Links must start with https://";return}
+m.textContent="Saving…";
+for(let a=0;a<2;a++){try{const r=await fetch(API+"?ref=main",{headers:{Authorization:"Bearer "+tok,Accept:"application/vnd.github+json"},cache:"no-store"});if(!r.ok)throw new Error("read "+r.status);const j=await r.json();const fresh=JSON.parse(b64d(j.content));
+const ft=fresh.modules.flatMap(x=>x.topics).find(x=>x.id==cur);Object.assign(ft,{learned:upd.learned,project:upd.project,notes:upd.notes,learning:upd.learning,links:upd.links});ft.items.forEach((i,k)=>{if(k<upd.done.length)i.done=upd.done[k]});
+const d=new Date();fresh.updated=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const p=await fetch(API,{method:"PUT",headers:{Authorization:"Bearer "+tok,Accept:"application/vnd.github+json"},body:JSON.stringify({message:`progress: ${ft.title}`,content:b64e(JSON.stringify(fresh,null,2)+"\n"),sha:j.sha,branch:"main"})});
+if(p.status==409&&a==0)continue;if(!p.ok)throw new Error("write "+p.status);
+D=fresh;TOPICS=D.modules.flatMap(mm=>mm.topics.map(tt=>(Object.defineProperty(tt,"m",{value:mm,enumerable:false}),tt)));render();$("#smsg")&&($("#smsg").textContent="Saved. The public page updates in about a minute.");return}
+catch(e){m.textContent="Couldn't save ("+e.message+"). Check the token in Edit.";return}}}
+document.addEventListener("click",e=>{const o=e.target.closest("[data-open]");if(o){openT(o.dataset.open);return}
+const g=e.target.closest("[data-go]");if(g){document.getElementById(g.dataset.go)?.scrollIntoView({behavior:"smooth",block:"center"});return}
+if(e.target.closest("[data-close]")){$("#"+e.target.closest("[data-close]").dataset.close).close();return}
+if(e.target.closest("[data-rm]")){e.target.closest(".lrow").remove();return}
+const id=e.target.id;
+if(id=="dclose"){$("#dlg").close();cur=null}else if(id=="optTog"){showOpt=!showOpt;try{localStorage.setItem("lp-opt",showOpt?"1":"0")}catch(_){}render()}
+else if(id=="editBtn"){$("#tok").value=tok;$("#tokMsg").textContent="";$("#tokdlg").showModal()}
+else if(id=="addL"){$("#lrows").insertAdjacentHTML("beforeend",lrow({kind:"code",label:"",url:""}))}
+else if(id=="saveT"){saveTopic()}
+else if(id=="tokSave"){const v=$("#tok").value.trim();if(!v)return;$("#tokMsg").textContent="Checking…";fetch(API+"?ref=main",{headers:{Authorization:"Bearer "+v}}).then(r=>{if(!r.ok)throw 0;tok=v;try{localStorage.setItem("lp-token",v)}catch(_){}$("#tokdlg").close();load()}).catch(()=>{$("#tokMsg").textContent="That token can't read this repo."})}
+else if(id=="tokOff"){tok="";try{localStorage.removeItem("lp-token")}catch(_){}$("#tokdlg").close();load()}});
+$("#dlg").addEventListener("close",()=>{cur=null});
+document.addEventListener("input",e=>{if(e.target.id=="fl")cnt()});
+load().catch(()=>{$("#proof").innerHTML=`<div class="empty">Couldn't load path.json.</div>`});
+}</script></body></html>

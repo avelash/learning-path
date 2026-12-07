@@ -1,0 +1,1076 @@
+{
+  "owner": "Avraham",
+  "title": "AI-era learning path",
+  "source": "HackerU AI Developer-X syllabus, trimmed and updated for the AI era (Dec 2026)",
+  "updated": "2026-12-07",
+  "modules": [
+    {
+      "id": "m1",
+      "short": "Era",
+      "name": "Modern tech & the Developer-X era",
+      "hours": 12,
+      "topics": [
+        {
+          "id": "t1",
+          "title": "The new developer role",
+          "why": "AI writes code fast, so your job shifts to owning the whole result, not just typing it.",
+          "items": [
+            {
+              "name": "From Junior/Senior to Developer-X",
+              "desc": "How the classic career ladder is changing and what companies now expect.",
+              "done": false
+            },
+            {
+              "name": "A one-person production line",
+              "desc": "Using AI tools to cover spec, code, tests and deploy yourself.",
+              "done": false
+            },
+            {
+              "name": "The roles you now own",
+              "desc": "Architect, team lead, product manager and QA: what each one is responsible for.",
+              "done": false
+            }
+          ],
+          "learning": false,
+          "project": "",
+          "learned": "",
+          "links": [],
+          "notes": ""
+        },
+        {
+          "id": "t2",
+          "title": "Team workflow with Git & GitHub",
+          "why": "Every team project runs through branches and pull requests, and AI makes the number of changes much bigger.",
+          "items": [
+            {
+              "name": "Branches & pull requests",
+              "desc": "Work on a separate branch, then ask to merge it through a PR.",
+              "done": false
+            },
+            {
+              "name": "Agile basics",
+              "desc": "Short work cycles (sprints) driven by a backlog of small tasks.",
+              "done": false
+            },
+            {
+              "name": "Code review culture",
+              "desc": "How to review code that was produced quickly, often by AI.",
+              "done": false
+            }
+          ],
+          "learning": false,
+          "project": "",
+          "learned": "",
+          "links": [],
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "short": "AI tools",
+      "name": "Coding with AI: prompts, context & agents",
+      "hours": 36,
+      "topics": [
+        {
+          "id": "t3",
+          "title": "Prompt & context engineering",
+          "why": "Prompting is how you ask. Context engineering is deciding everything the model sees: instructions, retrieved docs, history, tool results. In 2026 that second part drives most of the quality.",
+          "items": [
+            {
+              "name": "Wording & delimiters",
+              "desc": "Clear phrasing, and marking sections of a prompt (### or XML tags) so the model doesn't mix them up.",
+              "done": false
+            },
+            {
+              "name": "Goals & roles",
+              "desc": "Telling the model who it is and what “done” looks like.",
+              "done": false
+            },
+            {
+              "name": "Few-shot prompting",
+              "desc": "Giving a few input → output examples so it copies the pattern.",
+              "done": false
+            },
+            {
+              "name": "Chain of thought",
+              "desc": "Asking for step-by-step reasoning. Newer “reasoning” models do this on their own, so learn when it still helps.",
+              "done": false
+            },
+            {
+              "name": "Self-critique",
+              "desc": "Having the model check and fix its own answer.",
+              "done": false
+            },
+            {
+              "name": "Context engineering",
+              "desc": "Choosing what goes into the model's limited context window and what stays out: relevant docs, trimmed history, tool results.",
+              "new": true,
+              "done": false
+            },
+            {
+              "name": "Managing long conversations",
+              "desc": "Summarizing (“compacting”) old history so the model keeps what matters without running out of room.",
+              "new": true,
+              "done": false
+            }
+          ],
+          "learning": false,
+          "project": "",
+          "learned": "",
+          "links": [],
+          "notes": ""
+        },
+        {
+          "id": "t5",
+          "title": "Working with coding agents",
+          "why": "Agents now write much of the code. The skill is steering them: giving them context, writing specs, letting them verify their own work, and keeping them away from what they shouldn't touch.",
+          "items": [
+            {
+              "name": "Claude Code: subagents",
+              "desc": "Helper agents with their own instructions that the main agent hands tasks to.",
+              "done": false
+            },
+            {
+              "name": "Claude Code: hooks",
+              "desc": "Your own scripts that run automatically on events, e.g. lint after every edit.",
+              "done": false
+            },
+            {
+              "name": "Project instructions & skills",
+              "desc": "CLAUDE.md / AGENTS.md (one instruction file most agents read), and skills: packaged instructions an agent loads only when needed.",
+              "new": true,
+              "done": false
+            },
+            {
+              "name": "Spec → plan → build → verify",
+              "desc": "Write a clear spec, let the agent plan, build in small steps, and give it tests so it can check itself.",
+              "new": true,
+              "done": false
+            },
+            {
+              "name": "Running agents in parallel",
+              "desc": "Several agents working on separate branches at once, and how to review what they produce.",
+              "new": true,
+              "done": false
+            },
+            {
+              "name": "Guardrails for agents",
+              "desc": "Permissions, approval before risky actions, and never letting an agent touch production data unsupervised.",
+              "new": true,
+              "done": false
+            },
+            {
+              "name": "Cursor & GitHub Copilot",
+              "desc": "Good to know. Master one agent deeply and the ideas transfer.",
+              "optional": true,
+              "done": false
+            },
+            {
+              "name": "Other tools",
+              "desc": "Windsurf, Google Antigravity, AWS Kiro: know roughly what each is for.",
+              "optional": true,
+              "done": false
+            }
+          ],
+          "learning": false,
+          "project": "",
+          "learned": "",
+          "links": [],
+          "notes": ""
+        },
+        {
+          "id": "t6",
+          "title": "Product spec with AI",
+          "why": "Before code comes knowing exactly what to build. With agents a clear spec matters even more, because it's what they build from.",
+          "items": [
+            {
+              "name": "Writing a PRD",
+              "desc": "Product Requirements Document: who it's for, what problem, which features, what's out of scope.",
+              "done": false
+            },
+            {
+              "name": "Requirements analysis",
+              "desc": "Turning vague wishes into clear, testable requirements.",
+              "done": false
+            },
+            {
+              "name": "NotebookLM & Gamma",
+              "desc": "NotebookLM researches from your own sources; Gamma turns ideas into slides and docs.",
+              "optional": true,
+              "done": false
+            }
+          ],
+          "learning": false,
+          "project": "",
+          "learned": "",
+          "links": [],
+          "notes": ""
+        },
+        {
+          "id": "t7",
+          "title": "Rapid prototyping",
+          "why": "A working demo in hours lets you test an idea before investing weeks.",
+          "items": [
+            {
+              "name": "Supabase",
+              "desc": "Ready-made backend: Postgres database, login, file storage and APIs.",
+              "done": false
+            },
+            {
+              "name": "Vercel",
+              "desc": "One-click hosting for web apps, especially Next.js.",
+              "done": false
+            },
+            {
+              "name": "Lovable & Base44",
+              "desc": "Describe an app in words, get a working app. Handy for throwaway demos.",
+              "optional": true,
+              "done": false
+            }
+          ],
+          "learning": false,
+          "project": "",
+          "learned": "",
+          "links": [],
+          "notes": ""
+        },
+        {
+          "id": "t8",
+          "title": "Business automations",
+          "why": "Many real problems are “when X happens, do Y”. No app needed, just a workflow, often with an AI step in the middle.",
+          "items": [
+            {
+              "name": "n8n",
+              "desc": "Visual workflow tool (trigger → steps), popular for AI workflows and self-hostable.",
+              "done": false
+            },
+            {
+              "name": "APIs",
+              "desc": "How one program asks another for data or actions.",
+              "done": false
+            },
+            {
+              "name": "Webhooks",
+              "desc": "A URL another service calls when something happens, so it pushes to you instead of you checking.",
+              "done": false
+            },
+            {
+              "name": "Make",
+              "desc": "A similar no-code tool; pick it up only if a job uses it.",
+              "optional": true,
+              "done": false
+            }
+          ],
+          "learning": false,
+          "project": "",
+          "learned": "",
+          "links": [],
+          "notes": ""
+        },
+        {
+          "id": "t4",
+          "title": "Model parameters",
+          "optional": true,
+          "why": "Worth one evening. Temperature and max tokens matter day to day; the rest you can look up when needed.",
+          "items": [
+            {
+              "name": "Temperature",
+              "desc": "How random the answer is. Low = predictable, high = creative.",
+              "done": false
+            },
+            {
+              "name": "Top-P",
+              "desc": "Only lets the model pick from the most likely words that together reach P% probability.",
+              "done": false
+            },
+            {
+              "name": "Max tokens",
+              "desc": "Upper limit on answer length (a token is roughly ¾ of a word).",
+              "done": false
+            },
+            {
+              "name": "Frequency penalty",
+              "desc": "Pushes the model away from repeating the same words.",
+              "done": false
+            }
+          ],
+          "learning": false,
+          "project": "",
+          "learned": "",
+          "links": [],
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "m3",
+      "short": "Multi-stack",
+      "name": "Multi-stack development",
+      "hours": 40,
+      "topics": [
+        {
+          "id": "t9",
+          "title": "Switching languages with AI",
+          "why": "With AI the language matters less than the concepts. Python is the one to really own: it's in about 7 of 10 AI engineer job posts.",
+          "items": [
+            {
+              "name": "Python",
+              "desc": "The main language of AI work: scripts, data, model APIs, evals.",
+              "done": false
+            },
+            {
+              "name": "TypeScript & Node.js",
+              "desc": "Your home stack: the reference point for the others.",
+              "done": false
+            },
+            {
+              "name": "Go",
+              "desc": "Fast, simple backend services.",
+              "optional": true,
+              "done": false
+            },
+            {
+              "name": "Java & C#/.NET",
+              "desc": "Large company backends.",
+              "optional": true,
+              "done": false
+            },
+            {
+              "name": "Kotlin & Swift",
+              "desc": "Native Android and iOS.",
+              "optional": true,
+              "done": false
+            },
+            {
+              "name": "C/C++",
+              "desc": "Low-level and performance-critical code (you've already done some).",
+              "optional": true,
+              "done": false
+            }
+          ],
+          "learning": false,
+          "project": "",
+          "learned": "",
+          "links": [],
+          "notes": ""
+        },
+        {
+          "id": "t10",
+          "title": "Backend API styles",
+          "why": "Different clients need different API styles; choosing one is an architecture decision.",
+          "items": [
+            {
+              "name": "REST",
+              "desc": "Resources at URLs plus HTTP verbs (GET, POST…). The default.",
+              "done": false
+            },
+            {
+              "name": "Streaming (SSE & WebSockets)",
+              "desc": "Sending an answer piece by piece as it's generated: how AI chats show text appearing live.",
+              "new": true,
+              "done": false
+            },
+            {
+              "name": "GraphQL",
+              "desc": "One endpoint; the client asks for exactly the fields it needs.",
+              "optional": true,
+              "done": false
+            },
+            {
+              "name": "gRPC",
+              "desc": "Fast binary calls between services, defined by a schema (protobuf).",
+              "optional": true,
+              "done": false
+            }
+          ],
+          "learning": false,
+          "project": "",
+          "learned": "",
+          "links": [],
+          "notes": ""
+        },
+        {
+          "id": "t11",
+          "title": "Frontend frameworks",
+          "why": "You already work in React. Go deeper there rather than wider.",
+          "items": [
+            {
+              "name": "React & Next.js",
+              "desc": "Server components, routing, data fetching, streaming AI responses into the UI.",
+              "done": false
+            },
+            {
+              "name": "Angular",
+              "desc": "Full framework by Google: strong structure, TypeScript-first.",
+              "optional": true,
+              "done": false
+            },
+            {
+              "name": "Vue",
+              "desc": "Lightweight framework with simple templates.",
+              "optional": true,
+              "done": false
+            }
+          ],
+          "learning": false,
+          "project": "",
+          "learned": "",
+          "links": [],
+          "notes": ""
+        },
+        {
+          "id": "t13",
+          "title": "Catching AI hallucinations",
+          "why": "AI states wrong things confidently. Catching them before production is your job.",
+          "items": [
+            {
+              "name": "Hidden syntax & logic bugs",
+              "desc": "Code that looks right, even runs, but does the wrong thing.",
+              "done": false
+            },
+            {
+              "name": "Hallucinated packages",
+              "desc": "AI inventing libraries or functions that don't exist (attackers sometimes register those names).",
+              "done": false
+            }
+          ],
+          "learning": false,
+          "project": "",
+          "learned": "",
+          "links": [],
+          "notes": ""
+        },
+        {
+          "id": "t12",
+          "title": "Native mobile development",
+          "optional": true,
+          "why": "You already ship React Native. Native iOS/Android only matters for specific jobs.",
+          "items": [
+            {
+              "name": "Native iOS",
+              "desc": "Swift and SwiftUI.",
+              "done": false
+            },
+            {
+              "name": "Native Android",
+              "desc": "Kotlin and Jetpack Compose.",
+              "done": false
+            },
+            {
+              "name": "Cross-platform",
+              "desc": "React Native and Flutter: one codebase, two platforms.",
+              "done": false
+            }
+          ],
+          "learning": false,
+          "project": "",
+          "learned": "",
+          "links": [],
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "m4",
+      "short": "Architect",
+      "name": "Architecture, data & cloud",
+      "hours": 24,
+      "topics": [
+        {
+          "id": "t14",
+          "title": "Architecture patterns",
+          "why": "How you split a system decides how easy it is to grow, debug and deploy.",
+          "items": [
+            {
+              "name": "Monolith vs. microservices",
+              "desc": "One big app vs. many small services that talk to each other.",
+              "done": false
+            },
+            {
+              "name": "Event-driven (Kafka, RabbitMQ)",
+              "desc": "Services publish events to a queue and others react, so parts don't depend on each other directly.",
+              "done": false
+            },
+            {
+              "name": "Serverless",
+              "desc": "Functions that run on demand, with no server for you to manage.",
+              "done": false
+            },
+            {
+              "name": "Durable execution (Temporal, Restate)",
+              "desc": "Long-running jobs, like agents, that survive crashes and continue where they stopped.",
+              "optional": true,
+              "new": true,
+              "done": false
+            }
+          ],
+          "learning": false,
+          "project": "",
+          "learned": "",
+          "links": [],
+          "notes": ""
+        },
+        {
+          "id": "t15",
+          "title": "Database design",
+          "why": "A bad data design hurts forever; a good one makes features easy.",
+          "items": [
+            {
+              "name": "PostgreSQL & pgvector",
+              "desc": "The default relational database. The pgvector add-on stores embeddings too, so one database can power RAG.",
+              "done": false
+            },
+            {
+              "name": "Query optimization with AI",
+              "desc": "Indexes, query plans, finding and fixing slow queries.",
+              "done": false
+            },
+            {
+              "name": "MongoDB (NoSQL)",
+              "desc": "Flexible document database. Learn the idea; go deep only if a job needs it.",
+              "optional": true,
+              "done": false
+            }
+          ],
+          "learning": false,
+          "project": "",
+          "learned": "",
+          "links": [],
+          "notes": ""
+        },
+        {
+          "id": "t16",
+          "title": "Cloud & containers",
+          "why": "Running an app reliably means knowing where and how it runs.",
+          "items": [
+            {
+              "name": "AWS basics",
+              "desc": "Core services: compute (EC2, Lambda), storage (S3), databases.",
+              "done": false
+            },
+            {
+              "name": "Docker",
+              "desc": "Package an app with everything it needs into a container.",
+              "done": false
+            },
+            {
+              "name": "Kubernetes",
+              "desc": "Runs and scales many containers. Mostly for platform/infra roles: know the concepts.",
+              "optional": true,
+              "done": false
+            },
+            {
+              "name": "Terraform & Pulumi",
+              "desc": "Describe servers and services in code instead of clicking in a console.",
+              "optional": true,
+              "done": false
+            }
+          ],
+          "learning": false,
+          "project": "",
+          "learned": "",
+          "links": [],
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "m5",
+      "short": "AI eng",
+      "name": "AI engineering: LLMs, RAG, evals, agents & MCP",
+      "hours": 40,
+      "topics": [
+        {
+          "id": "t17",
+          "title": "AI & machine learning fundamentals",
+          "why": "Knowing how models learn and are measured lets you judge them instead of guessing.",
+          "items": [
+            {
+              "name": "Core terms",
+              "desc": "Model, training, inference, features, labels.",
+              "done": false
+            },
+            {
+              "name": "Training & testing",
+              "desc": "Why you test on data the model never saw, and the limits of that.",
+              "done": false
+            },
+            {
+              "name": "Accuracy, precision, recall",
+              "desc": "Overall % correct; of what it flagged, how much was right; of what's really there, how much it found.",
+              "done": false
+            },
+            {
+              "name": "Fine-tuning vs. RAG",
+              "desc": "When training a model on your own data is worth it, and when retrieval is enough (usually).",
+              "optional": true,
+              "new": true,
+              "done": false
+            }
+          ],
+          "learning": false,
+          "project": "",
+          "learned": "",
+          "links": [],
+          "notes": ""
+        },
+        {
+          "id": "t18",
+          "title": "Working with LLM APIs",
+          "why": "Every AI feature starts with calling a model from your code.",
+          "items": [
+            {
+              "name": "Provider APIs",
+              "desc": "OpenAI, Anthropic, Google, and the cloud versions (AWS Bedrock, Azure, Vertex).",
+              "done": false
+            },
+            {
+              "name": "Structured outputs & tool calling",
+              "desc": "Making the model return valid JSON, and letting it call your functions: the base of every agent.",
+              "new": true,
+              "done": false
+            },
+            {
+              "name": "Tokens & pricing",
+              "desc": "You pay per token in and out, so you design to keep costs low.",
+              "done": false
+            },
+            {
+              "name": "Choosing & routing models",
+              "desc": "A cheap fast model for easy steps, a strong one for hard steps, and switching between them.",
+              "new": true,
+              "done": false
+            },
+            {
+              "name": "Chatbots & chat interfaces",
+              "desc": "Keeping conversation history and streaming answers.",
+              "done": false
+            }
+          ],
+          "learning": false,
+          "project": "",
+          "learned": "",
+          "links": [],
+          "notes": ""
+        },
+        {
+          "id": "t19",
+          "title": "RAG (retrieval-augmented generation)",
+          "why": "Lets a model answer from your own data instead of only what it memorized.",
+          "items": [
+            {
+              "name": "Text splitters",
+              "desc": "Cutting documents into chunks small enough to search.",
+              "done": false
+            },
+            {
+              "name": "Embeddings",
+              "desc": "Turning text into a list of numbers so similar meaning ends up close together.",
+              "done": false
+            },
+            {
+              "name": "Vector databases",
+              "desc": "Store embeddings and find the nearest ones fast.",
+              "done": false
+            },
+            {
+              "name": "Hybrid search",
+              "desc": "Combining meaning-based search with classic keyword search.",
+              "done": false
+            },
+            {
+              "name": "Reranking",
+              "desc": "A second pass that reorders results by how relevant they really are.",
+              "done": false
+            }
+          ],
+          "learning": true,
+          "project": "Trickdex AI chat: answers tricking questions from the app's trick descriptions",
+          "learned": "",
+          "links": [],
+          "notes": "Building RAG in Trickdex right now, on my Mac."
+        },
+        {
+          "id": "t30",
+          "title": "Evals & observability",
+          "new": true,
+          "why": "The skill that separates a demo from a product: measuring whether your AI really works, and seeing what it did when it doesn't.",
+          "items": [
+            {
+              "name": "Eval datasets",
+              "desc": "A set of real questions with known good answers that you test every change against.",
+              "done": false
+            },
+            {
+              "name": "LLM-as-judge",
+              "desc": "Using a model to grade answers when exact matching won't work, and checking that the judge itself is right.",
+              "done": false
+            },
+            {
+              "name": "Error analysis loop",
+              "desc": "Read the failures, group them by cause, fix the biggest group, repeat.",
+              "done": false
+            },
+            {
+              "name": "Tracing",
+              "desc": "Recording every model call, search and tool call so you can see why an answer went wrong (Langfuse, Braintrust).",
+              "done": false
+            },
+            {
+              "name": "Evals in CI",
+              "desc": "Running the eval set automatically before every release, like tests.",
+              "done": false
+            }
+          ],
+          "learning": false,
+          "project": "",
+          "learned": "",
+          "links": [],
+          "notes": ""
+        },
+        {
+          "id": "t20",
+          "title": "AI agents",
+          "why": "Agents don't just answer: they plan and use tools. That's where AI products are heading.",
+          "items": [
+            {
+              "name": "The agent loop",
+              "desc": "The model decides, calls a tool, reads the result, and repeats until the task is done.",
+              "new": true,
+              "done": false
+            },
+            {
+              "name": "Human-in-the-loop",
+              "desc": "Pausing for approval before important actions; most teams run agents this way.",
+              "new": true,
+              "done": false
+            },
+            {
+              "name": "LangGraph",
+              "desc": "Agents built as a graph of steps with shared state. The most used agent framework.",
+              "done": false
+            },
+            {
+              "name": "OpenAI Agents SDK / Microsoft Agent Framework",
+              "desc": "The supported successors to Swarm and AutoGen.",
+              "optional": true,
+              "done": false
+            },
+            {
+              "name": "CrewAI",
+              "desc": "Teams of agents with roles.",
+              "optional": true,
+              "done": false
+            },
+            {
+              "name": "Multi-agent systems",
+              "desc": "Several agents working together. Most teams still prefer one well-built agent.",
+              "optional": true,
+              "done": false
+            },
+            {
+              "name": "Agent types (reactive / deliberative)",
+              "desc": "Mostly theory: responds to input vs. plans first.",
+              "optional": true,
+              "done": false
+            }
+          ],
+          "learning": false,
+          "project": "",
+          "learned": "",
+          "links": [],
+          "notes": ""
+        },
+        {
+          "id": "t21",
+          "title": "MCP (Model Context Protocol)",
+          "why": "The standard way to plug tools and data into AI assistants, like USB for AI.",
+          "items": [
+            {
+              "name": "MCP architecture",
+              "desc": "Host, client and server: who talks to whom.",
+              "done": false
+            },
+            {
+              "name": "Building an MCP server",
+              "desc": "Exposing your own tools and data to Claude and other assistants.",
+              "done": false
+            },
+            {
+              "name": "Connecting to your dev environment",
+              "desc": "Hooking data sources and tools into your coding tools.",
+              "done": false
+            },
+            {
+              "name": "A2A protocol",
+              "desc": "The standard for agents talking to other agents (MCP is agents talking to tools).",
+              "optional": true,
+              "new": true,
+              "done": false
+            }
+          ],
+          "learning": false,
+          "project": "",
+          "learned": "",
+          "links": [],
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "m6",
+      "short": "Quality",
+      "name": "Quality, security & refactoring",
+      "hours": 28,
+      "topics": [
+        {
+          "id": "t22",
+          "title": "Reviewing AI-written code",
+          "why": "AI code needs a strict reviewer, and that reviewer is you.",
+          "items": [
+            {
+              "name": "Clean code",
+              "desc": "Readable names, small functions, no duplication.",
+              "done": false
+            },
+            {
+              "name": "SOLID principles",
+              "desc": "Five design rules that keep code easy to change.",
+              "done": false
+            }
+          ],
+          "learning": false,
+          "project": "",
+          "learned": "",
+          "links": [],
+          "notes": ""
+        },
+        {
+          "id": "t23",
+          "title": "Security in the code",
+          "why": "Models learned from human code, security holes included. And agents add new ways to get attacked.",
+          "items": [
+            {
+              "name": "OWASP Top 10",
+              "desc": "The ten most common web app vulnerabilities.",
+              "done": false
+            },
+            {
+              "name": "OWASP Top 10 for LLMs",
+              "desc": "AI-specific risks like prompt injection and data leaks.",
+              "done": false
+            },
+            {
+              "name": "Agent sandboxing & least privilege",
+              "desc": "Running agents in isolated environments with only the access they truly need.",
+              "new": true,
+              "done": false
+            },
+            {
+              "name": "SAST & DAST",
+              "desc": "Scanning the source code (static) and attacking the running app (dynamic).",
+              "done": false
+            }
+          ],
+          "learning": false,
+          "project": "",
+          "learned": "",
+          "links": [],
+          "notes": ""
+        },
+        {
+          "id": "t24",
+          "title": "Testing strategy",
+          "why": "Tests let you change code, and accept AI changes, without fear. They're also how agents check their own work.",
+          "items": [
+            {
+              "name": "Unit tests",
+              "desc": "Test one function on its own.",
+              "done": false
+            },
+            {
+              "name": "Integration tests",
+              "desc": "Test parts working together, e.g. API plus database.",
+              "done": false
+            },
+            {
+              "name": "End-to-end tests",
+              "desc": "Click through the real app like a user: Playwright, Jest, PyTest.",
+              "done": false
+            }
+          ],
+          "learning": false,
+          "project": "",
+          "learned": "",
+          "links": [],
+          "notes": ""
+        },
+        {
+          "id": "t25",
+          "title": "Tech debt & performance",
+          "why": "Shortcuts pile up fast with AI; managing them is what keeps a product alive long-term.",
+          "items": [
+            {
+              "name": "Managing tech debt",
+              "desc": "Tracking shortcuts and paying them down on purpose.",
+              "done": false
+            },
+            {
+              "name": "Performance optimization",
+              "desc": "Measure first, then fix the slowest part.",
+              "done": false
+            },
+            {
+              "name": "Readability & quality",
+              "desc": "Refactoring so the next person (or agent) understands it.",
+              "done": false
+            }
+          ],
+          "learning": false,
+          "project": "",
+          "learned": "",
+          "links": [],
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "m7",
+      "short": "Ship",
+      "name": "Final project, deployment & CI/CD",
+      "hours": 20,
+      "topics": [
+        {
+          "id": "t26",
+          "title": "CI/CD pipelines",
+          "why": "Automatic test-and-deploy on every push removes most “works on my machine” problems.",
+          "items": [
+            {
+              "name": "GitHub Actions",
+              "desc": "Workflows that run on every push or PR: build, test, deploy.",
+              "done": false
+            },
+            {
+              "name": "Dev, staging, prod",
+              "desc": "Separate environments so you test before real users see it.",
+              "done": false
+            }
+          ],
+          "learning": false,
+          "project": "",
+          "learned": "",
+          "links": [],
+          "notes": ""
+        },
+        {
+          "id": "t27",
+          "title": "Deploy & monitor",
+          "why": "Shipping is half the job; knowing it's healthy in production is the other half.",
+          "items": [
+            {
+              "name": "Deploy to Vercel",
+              "desc": "The quick path for web frontends.",
+              "done": false
+            },
+            {
+              "name": "Deploy to AWS",
+              "desc": "The full path for backends and everything else.",
+              "done": false
+            },
+            {
+              "name": "Monitoring & alerts",
+              "desc": "Logs, metrics and alerts from production (OpenTelemetry; Datadog or similar).",
+              "done": false
+            }
+          ],
+          "learning": false,
+          "project": "",
+          "learned": "",
+          "links": [],
+          "notes": ""
+        },
+        {
+          "id": "t28",
+          "title": "Capstone: a full product",
+          "why": "Everything together in one live product: your portfolio piece.",
+          "items": [
+            {
+              "name": "PRD",
+              "desc": "Write the spec first.",
+              "done": false
+            },
+            {
+              "name": "Architecture",
+              "desc": "Design the system before building it.",
+              "done": false
+            },
+            {
+              "name": "Multi-stack build",
+              "desc": "Frontend, backend and data.",
+              "done": false
+            },
+            {
+              "name": "AI components",
+              "desc": "RAG, agents or automations where they actually help.",
+              "done": false
+            },
+            {
+              "name": "Evals & tracing",
+              "desc": "Proof that the AI part works, and a way to see when it doesn't.",
+              "new": true,
+              "done": false
+            },
+            {
+              "name": "CI/CD to production",
+              "desc": "Pipeline, deploy and monitoring.",
+              "done": false
+            }
+          ],
+          "learning": false,
+          "project": "",
+          "learned": "",
+          "links": [],
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "m8",
+      "short": "Bonus",
+      "name": "Bonus: cybersecurity track",
+      "hours": 100,
+      "bonus": true,
+      "topics": [
+        {
+          "id": "t29",
+          "title": "Cybersecurity track",
+          "optional": true,
+          "why": "Sharpens your code reviews and stands out to employers, but it's a separate path from AI development.",
+          "items": [
+            {
+              "name": "Security fundamentals",
+              "desc": "Networks, how attacks work, how defenses work.",
+              "done": false
+            },
+            {
+              "name": "Hands-on challenges",
+              "desc": "Practice labs (the course uses the TDX Arena platform).",
+              "done": false
+            },
+            {
+              "name": "Certified Cybersecurity Associate",
+              "desc": "The certificate this track prepares for.",
+              "done": false
+            }
+          ],
+          "learning": false,
+          "project": "",
+          "learned": "",
+          "links": [],
+          "notes": ""
+        }
+      ]
+    }
+  ]
+}
