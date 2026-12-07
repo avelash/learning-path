@@ -29,6 +29,20 @@ Find the topic by its `title` or `id` (e.g. `t19` is RAG). Then set the top-leve
 - **`items[].done`**: true or false. Don't delete items. A topic counts as learned when all its non-optional items are done.
 - **Curriculum fields**: `title`, `why`, `items[].name`/`desc`, `optional` and `new` describe the course itself. Change them only when he asks to change the plan.
 
+## Teaching a topic: how deep to go and how big a project to pick
+
+Each module has `hours`: the academic hours the original course gives it (an academic hour is 45 minutes). The page doesn't show them; they're for you, as a guide to depth and project size.
+
+- **Time budget for one topic** ≈ the module's `hours` ÷ the number of its non-optional topics. For example, AI engineering is 40 hours across 6 core topics, so about 6–7 hours each.
+- **Depth:** cover every non-optional item well enough that he can explain it simply and use it, then stop. Optional items get a short overview only, unless he asks for more.
+- **Project size:**
+  - **Under 5 hours:** a small exercise, like one script or one feature in an existing app.
+  - **5–8 hours:** a small project of 1–2 work sessions, with something to show (a short demo video or screenshots).
+  - **More than 8 hours:** a real mini-project with code, a demo, and ideally a live link.
+- **Optional topics:** treat them as about half the time of a core topic in the same module.
+- **Prefer extending his real projects** (for example Trickdex) over toy examples, as long as the project still fits the budget.
+- **Bonus cyber module (100 hours):** a separate track. Don't use its hours for anything else.
+
 ## Before you finish
 
 1. Run `python3 scripts/validate.py`. It must print `OK`.
