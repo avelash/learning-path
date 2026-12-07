@@ -132,7 +132,7 @@ $("#proof").innerHTML=P.length?`<div class="cards">${P.map(t=>{const s=status(t)
 $("#optTog").textContent=showOpt?"Hide optional topics":"Show optional topics";
 $("#mods").innerHTML=D.modules.filter(m=>showOpt||!m.bonus).map(m=>{const p=modP(m),ts=m.topics.filter(t=>showOpt||!t.optional||status(t)!="todo");
 return `<div class="mod" id="${esc(m.id)}"><div><h3>${esc(m.name)}</h3><small>${Math.round(p*100)}% learned</small><div class="bar"><i style="width:${p*100}%"></i></div></div><div class="stops">${ts.map(t=>{const s=status(t);return `<button class="stop ${s} ${t.optional?"opt":""}" data-open="${esc(t.id)}">${s=="done"?"✓ ":""}${esc(t.title)}</button>`}).join("")}</div></div>`}).join("");
-$("#foot").innerHTML=`<span>Updated ${esc(D.updated||"")}</span><a href="https://github.com/${OWNER}/${REPO}" target="_blank" rel="noopener">Source on GitHub</a><span>${esc(D.source||"")}</span><button id="editBtn">${tok?"Edit mode is on":"Edit"}</button>`;
+$("#foot").innerHTML=`<span>Updated ${esc(D.updated||"")}</span><a href="https://github.com/${OWNER}/${REPO}" target="_blank" rel="noopener">Source on GitHub</a>${D.source?`<span>${esc(D.source)}</span>`:""}<button id="editBtn">${tok?"Edit mode is on":"Edit"}</button>`;
 drawMap();if(cur)openT(cur,true)}
 function drawMap(){const s=$("#map");if(!s||!D)return;const W=s.clientWidth,H=s.clientHeight;if(!W)return;const M=D.modules.filter(m=>!m.bonus),k=M.length,nar=W<520,pad=nar?22:46,step=(W-2*pad)/(k-1),y=H*.38,r=nar?11:15,C=2*Math.PI*r;
 let fr=0;for(let i=0;i<k;i++){const p=modP(M[i]);if(p>=1)fr=i;else{fr=i-1+p;break}}fr=Math.max(0,Math.min(fr,k-1));

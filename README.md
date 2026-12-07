@@ -11,4 +11,4 @@ What I'm learning as a developer in the AI era, what I learned in my own words, 
 - Any AI agent (Claude chat, Claude Code, VS Code) can update `path.json`. The rules are in [AGENTS.md](AGENTS.md).
 - I can also edit straight from the page: press **Edit** at the bottom and paste a GitHub token that's limited to this repo.
 
-Based on the HackerU AI Developer-X syllabus, trimmed and updated for the AI era (Dec 2026).
+Built from many current sources (industry surveys, tech radars, official docs, job-posting data) and refreshed every month.
