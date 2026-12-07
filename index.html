@@ -27,6 +27,7 @@ a{color:var(--sky)}button{font:inherit;color:inherit;cursor:pointer}
 .now b{color:var(--pink);font-weight:600}
 @media(max-width:640px){.hero{grid-template-columns:1fr}.stats{text-align:left}}
 </style>
+<div id="demobar" hidden style="background:#ff5c8a;color:#0a2540;font-weight:600;text-align:center;padding:10px 16px">Example only: “Team workflow with Git &amp; GitHub” is filled with sample data to preview a finished topic. <a href="./" style="color:#0a2540">Back to the real page</a></div>
 <header class="wrap" id="top"><div class="hero"><div><div class="who" id="who">Avraham · developer</div><h1 id="h1">AI-era learning path</h1><p>Each topic: what I learned, in my own words, and what I built to practise it.</p></div><div class="stats" id="stats"></div></div><div class="fig"><svg id="map" role="img" aria-label="Route of modules with progress"></svg></div><div class="now" id="now"></div></header>
 <style>
 .sec h2{font-size:clamp(22px,3vw,28px);margin-bottom:14px}
@@ -115,7 +116,13 @@ const b64e=s=>btoa(unescape(encodeURIComponent(s)));
 async function load(){
 try{if(tok){const r=await fetch(API+"?ref=main",{headers:{Authorization:"Bearer "+tok,Accept:"application/vnd.github+json"},cache:"no-store"});if(!r.ok)throw 0;const j=await r.json();sha=j.sha;D=JSON.parse(b64d(j.content))}else throw 0}
 catch(e){const r=await fetch(FILE+"?t="+Date.now(),{cache:"no-store"});D=await r.json()}
+if(location.hash=="#demo"&&!tok)demo();
 TOPICS=D.modules.flatMap(m=>m.topics.map(t=>(Object.defineProperty(t,"m",{value:m,enumerable:false}),t)));render()}
+function demo(){const t=D.modules.flatMap(m=>m.topics).find(x=>x.id=="t2");if(!t)return;t.items.forEach(i=>i.done=true);t.learning=false;
+t.learned="Every change goes on its own branch, so main always works.\nA pull request is where code gets reviewed before it's merged.\nSmall pull requests get reviewed faster and break less.\nWhen AI writes code quickly, the review is where quality is decided.\nAgile means small tasks, short cycles, and adjusting as you go.";
+t.project="Learning-path site: every change made on a branch, reviewed in a pull request, and checked automatically";
+t.links=[{kind:"code",label:"Repo",url:"https://github.com/avelash/learning-path"},{kind:"demo",label:"Live page",url:"https://avelash.github.io/learning-path/"},{kind:"doc",label:"Pull request example",url:"https://github.com/avelash/learning-path/pulls"}];
+$("#demobar").hidden=false}
 function links(t,max){const L=(t.links||[]).filter(l=>safe(l.url));const im=L.filter(l=>l.kind=="images"&&isImg(l.url)).slice(0,3);
 return (im.length?`<div class="thumbs">${im.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener"><img src="${esc(l.url)}" alt="${esc(l.label||"Screenshot")}" loading="lazy"></a>`).join("")}</div>`:"")+
 (L.length?`<div class="links">${L.slice(0,max||99).map(l=>`<a class="lk" href="${esc(l.url)}" target="_blank" rel="noopener"><i>${esc(KINDS[l.kind]||"Link")}</i>${esc(l.label||"")}</a>`).join("")}</div>`:"")}
@@ -188,5 +195,6 @@ else if(id=="tokSave"){const v=$("#tok").value.trim();if(!v)return;$("#tokMsg").
 else if(id=="tokOff"){tok="";try{localStorage.removeItem("lp-token")}catch(_){}$("#tokdlg").close();load()}});
 $("#dlg").addEventListener("close",()=>{cur=null});
 document.addEventListener("input",e=>{if(e.target.id=="fl")cnt()});
+addEventListener("hashchange",()=>{cur=null;$("#dlg").open&&$("#dlg").close();$("#demobar").hidden=true;load()});
 load().catch(()=>{$("#proof").innerHTML=`<div class="empty">Couldn't load path.json.</div>`});
 }</script></body></html>
